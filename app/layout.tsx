@@ -41,6 +41,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <head>
+        {/* impact.com ownership check for the TCGplayer affiliate program */}
+        <meta
+          name="impact-site-verification"
+          content="5efc1861-dc23-42b8-9310-936e41560433"
+          {...{ value: "5efc1861-dc23-42b8-9310-936e41560433" }}
+        />
+      </head>
       <body className="font-body">{children}</body>
     </html>
   );
