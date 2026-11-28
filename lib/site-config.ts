@@ -71,13 +71,13 @@ export const supportTiers = [
     price: "$7",
     color: "bg-pop-yellow",
     featured: true,
-    perks: ["Everything below", "Early access to videos", "Vote on deck builds", "Monthly Q&A"],
+    perks: ["Everything in Mana Dork", "Early access to videos", "Vote on deck builds", "Monthly Q&A"],
   },
   {
     name: "Eldrazi Patron",
     price: "$15",
     color: "bg-pop-pink",
-    perks: ["Everything below", "Shout-out in a video", "Submit deck or finance topics", "Exclusive streams"],
+    perks: ["Everything in Planeswalker", "Shout-out in a video", "Submit deck or finance topics", "Exclusive streams"],
   },
 ];
 
