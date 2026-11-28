@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { YouTubeIcon, TikTokIcon, InstagramIcon } from "@/components/icons";
-import { CardTile, KindPill, PricesNote, ProfitBadge, StatTile } from "@/components/pull-ui";
+import { CardTile, KindPill, PricesNote, ProfitBadge, StatTile, SupportBox } from "@/components/pull-ui";
 import { gameOf, getOpening, getOpenings, money, prettyDate } from "@/lib/openings";
 
 type Props = { params: { slug: string } };
@@ -102,11 +102,14 @@ export default function OpeningPage({ params }: Props) {
           <h2 className="font-display text-3xl font-black uppercase sm:text-4xl">
             Every <span className="text-pop-pink">card</span>
           </h2>
-          <p className="mt-2 font-body font-medium text-ink/60">Most valuable first. Tap a card for its price page.</p>
+          <p className="mt-2 font-body font-medium text-ink/60">Most valuable first. Tap a card for its price page, or hit Buy to grab your own copy.</p>
           <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
             {cards.map((c, i) => (
-              <CardTile key={`${c.name}-${i}`} card={c} index={i} />
+              <CardTile key={`${c.name}-${i}`} card={c} game={gameOf(o)} index={i} />
             ))}
+          </div>
+          <div className="mt-12">
+            <SupportBox o={o} />
           </div>
           <div className="mt-10">
             <PricesNote asOf={o.pricesAsOf} games={[gameOf(o)]} />

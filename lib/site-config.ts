@@ -90,3 +90,14 @@ export const aboutBullets = [
   "Straightforward takes. No fluff.",
   "New videos every week across YouTube, TikTok, and Instagram.",
 ];
+
+// ---------------------------------------------------------------------------
+//  AFFILIATE LINKS  — every card on the Pull Tracker gets a "Buy" link.
+//  Leave "" and they're plain TCGplayer links (no commission, no disclosure).
+//  Once approved for TCGplayer's affiliate program (via Impact), paste your
+//  TCGplayer tracking link here, e.g. "https://tcgplayer.pxf.io/c/1234567/1830156/21018".
+//  The affiliate disclosure turns on automatically when this is set.
+// ---------------------------------------------------------------------------
+export const affiliates = {
+  tcgplayer: "",
+};
