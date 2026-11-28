@@ -22,7 +22,7 @@ export default function Navbar() {
           <Wordmark className="text-xl sm:text-2xl" />
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -39,7 +39,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg border-[3px] border-ink bg-white p-2 shadow-pop md:hidden"
+          className="rounded-lg border-[3px] border-ink bg-white p-2 shadow-pop lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
@@ -52,7 +52,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t-[3px] border-ink bg-cream md:hidden">
+        <div className="border-t-[3px] border-ink bg-cream lg:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4">
             {navItems.map((item) => (
               <a
