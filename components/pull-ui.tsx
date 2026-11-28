@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { GAMES, gameOf, money, signed, type Game, type Opening, type PullCard } from "@/lib/openings";
+import { buyCardUrl, buyProductUrl, buyRel, hasAffiliate } from "@/lib/buy";
+import { links } from "@/lib/site-config";
 
 export function StatTile({
   label,
@@ -55,7 +57,18 @@ export function KindPill({ o }: { o: Pick<Opening, "kind" | "foil" | "game"> }) 
   );
 }
 
-export function CardTile({ card, opening, index = 0 }: { card: PullCard; opening?: Opening; index?: number }) {
+export function CardTile({
+  card,
+  opening,
+  game,
+  index = 0,
+}: {
+  card: PullCard;
+  opening?: Opening;
+  game?: Game;
+  index?: number;
+}) {
+  const g = game ?? (opening ? gameOf(opening) : "mtg");
   const tilt = index % 3 === 0 ? "rotate-1" : index % 3 === 1 ? "-rotate-1" : "rotate-0";
   return (
     <figure className={`card relative overflow-hidden p-2 ${tilt} ${card.hit ? "bg-pop-yellow" : "bg-white"}`}>
@@ -86,12 +99,22 @@ export function CardTile({ card, opening, index = 0 }: { card: PullCard; opening
         </p>
         <div className="mt-1 flex items-center justify-between gap-2">
           <span className="font-display text-lg font-black">{card.price !== null ? money(card.price) : "—"}</span>
-          {opening && (
-            <Link href={`/pulls/${opening.slug}`} className="truncate font-body text-xs font-bold text-pop-pink hover:underline">
+          <a
+            href={buyCardUrl(card.name, g)}
+            target="_blank"
+            rel={buyRel}
+            className="shrink-0 rounded-md border-2 border-ink bg-pop-lime px-2 py-0.5 font-display text-[10px] font-black uppercase hover:bg-pop-yellow"
+          >
+            Buy
+          </a>
+        </div>
+        {opening && (
+          <div className="mt-1">
+            <Link href={`/pulls/${opening.slug}`} className="block truncate font-body text-xs font-bold text-pop-pink hover:underline">
               {opening.title}
             </Link>
-          )}
-        </div>
+          </div>
+        )}
       </figcaption>
     </figure>
   );
@@ -105,6 +128,37 @@ export function PricesNote({ asOf, games = ["mtg"] }: { asOf?: string; games?: G
     <p className="font-body text-xs font-medium text-ink/50">
       Prices are TCGplayer market values via {sources}
       {asOf ? `, captured ${asOf}` : ""}. They move daily. Not financial advice. {images.join(". ")}.
+      {hasAffiliate && " Buy links are affiliate links: if you purchase through them, Hexicidal may earn a commission at no extra cost to you."}
     </p>
+  );
+}
+
+export function SupportBox({ o }: { o: Opening }) {
+  const game = gameOf(o);
+  const product = o.kind === "secret-lair" ? o.title : o.series;
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <div className="card -rotate-1 bg-pop-cyan p-6">
+        <p className="font-display text-xs font-black uppercase tracking-wider text-ink/60">Feeling lucky?</p>
+        <p className="mt-1 font-display text-2xl font-black uppercase leading-tight">Crack your own {product}</p>
+        <p className="mt-2 font-body text-sm font-medium">See current listings and prices on TCGplayer.</p>
+        <a href={buyProductUrl(product, game)} target="_blank" rel={buyRel} className="btn mt-4 bg-white">
+          Shop {product} →
+        </a>
+      </div>
+      <div className="card rotate-1 bg-pop-yellow p-6">
+        <p className="font-display text-xs font-black uppercase tracking-wider text-ink/60">Enjoyed the rip?</p>
+        <p className="mt-1 font-display text-2xl font-black uppercase leading-tight">Fund the next one</p>
+        <p className="mt-2 font-body text-sm font-medium">Every tip goes straight into more product to open.</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href={links.patreon} target="_blank" rel="noopener noreferrer" className="btn bg-pop-pink text-white">
+            Join on Patreon
+          </a>
+          <a href={links.donate} target="_blank" rel="noopener noreferrer" className="btn bg-white">
+            Tip the jar
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }
