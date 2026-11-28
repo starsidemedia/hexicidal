@@ -6,11 +6,11 @@
 
 export const site = {
   name: "HEXICIDAL",
-  tagline: "MTG finance, unboxing, and market breakdowns for the card-obsessed.",
+  tagline: "Magic and Pokémon pack openings, priced card by card.",
   // Short blurb used in the hero + page metadata.
   description:
-    "Hexicidal is a Magic: The Gathering content creator covering card finance, " +
-    "unboxing, and market deep-dives across YouTube, TikTok, and Instagram.",
+    "Hexicidal opens Magic: The Gathering and Pokémon product every week and prices every card, " +
+    "with market breakdowns across YouTube, TikTok, and Instagram.",
   // Used for <meta> tags + canonical URLs.
   url: "https://www.hexicidal.com",
   // Shows under the name in the hero. Set to your real first name or leave "".
@@ -71,13 +71,13 @@ export const supportTiers = [
     price: "$7",
     color: "bg-pop-yellow",
     featured: true,
-    perks: ["Everything in Mana Dork", "Early access to videos", "Vote on deck builds", "Monthly Q&A"],
+    perks: ["Everything in Mana Dork", "Early access to videos", "Vote on what gets opened next", "Monthly Q&A"],
   },
   {
     name: "Eldrazi Patron",
     price: "$15",
     color: "bg-pop-pink",
-    perks: ["Everything in Planeswalker", "Shout-out in a video", "Submit deck or finance topics", "Exclusive streams"],
+    perks: ["Everything in Planeswalker", "Shout-out in a video", "Submit product or market topics", "Exclusive streams"],
   },
 ];
 
@@ -85,7 +85,7 @@ export const supportTiers = [
 //  ABOUT  — bullet facts shown on the about section
 // ---------------------------------------------------------------------------
 export const aboutBullets = [
-  "MTG finance content — tracking card prices, market moves, and where the value is.",
+  "Card prices and market moves for Magic and Pokémon — where the value actually is.",
   "Regular unboxing videos across sealed product, collector boosters, and singles.",
   "Straightforward takes. No fluff.",
   "New videos every week across YouTube, TikTok, and Instagram.",

@@ -2,6 +2,7 @@ import { site, aboutBullets } from "@/lib/site-config";
 import fs from "node:fs";
 import path from "node:path";
 import { SparkIcon } from "./icons";
+import { LogoMark } from "./logo";
 
 // Shows /public/portrait.jpg once it exists; until then, a brand badge instead of a placeholder.
 const hasPortrait = fs.existsSync(path.join(process.cwd(), "public", "portrait.jpg"));
@@ -17,20 +18,17 @@ export default function About() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src="/portrait.jpg" alt={`${site.name} portrait`} className="h-full w-full object-cover" />
               ) : (
-                <span className="font-display text-[9rem] font-black uppercase leading-none tracking-tight">
-                  <span className="text-pop-pink">H</span>
-                  <span className="text-ink">X</span>
-                </span>
+                <LogoMark className="h-48 w-48" />
               )}
             </div>
           </div>
           <div className="card absolute -right-4 -top-4 -rotate-6 bg-pop-pink px-3 py-1">
-            <span className="font-display text-xs font-black uppercase text-white">MTG Finance</span>
+            <span className="font-display text-xs font-black uppercase text-white">Every card priced</span>
           </div>
         </div>
 
         <div>
-          <span className="pill mb-4 -rotate-1 bg-pop-lime">The Lore</span>
+          <span className="pill mb-4 -rotate-1 bg-pop-lime">About</span>
           <h2 className="font-display text-3xl font-black uppercase sm:text-4xl">
             Who is <span className="text-pop-pink">Hexicidal?</span>
           </h2>

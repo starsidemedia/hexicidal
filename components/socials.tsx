@@ -7,7 +7,7 @@ const socials = [
     href: links.youtube,
     icon: YouTubeIcon,
     handle: handles.youtube,
-    sub: "Long-form jank & deck techs",
+    sub: "Full openings & market breakdowns",
     color: "bg-pop-pink",
     text: "text-white",
     badge: "bg-white text-pop-pink",
@@ -18,7 +18,7 @@ const socials = [
     href: links.tiktok,
     icon: TikTokIcon,
     handle: handles.tiktok,
-    sub: "Quick hits & hot takes",
+    sub: "Quick pulls & price checks",
     color: "bg-pop-cyan",
     text: "text-ink",
     badge: "bg-ink text-white",
@@ -29,7 +29,7 @@ const socials = [
     href: links.instagram,
     icon: InstagramIcon,
     handle: handles.instagram,
-    sub: "Clips, memes & reels",
+    sub: "Big hits, reels & highlights",
     color: "bg-pop-yellow",
     text: "text-ink",
     badge: "bg-ink text-white",
@@ -49,7 +49,7 @@ export default function Socials() {
           </span>
         </h2>
         <p className="mt-3 font-body text-base font-medium text-ink/60 sm:text-lg">
-          Same unhinged energy, three different platforms.
+          Every opening, on every platform.
         </p>
       </div>
 
