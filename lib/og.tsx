@@ -19,6 +19,10 @@ export function ogFonts() {
 
 const D = "Display";
 
+// The logo mark (app/icon.svg) as an image, for the top-left of every card.
+export const MARK_SRC =
+  "data:image/svg+xml;base64," + fs.readFileSync(path.join(process.cwd(), "app", "icon.svg")).toString("base64");
+
 export const OG_SIZE = { width: 1200, height: 630 };
 
 export const C = {
@@ -48,7 +52,9 @@ export function OgFrame({ kicker, children, footer }: { kicker: string; children
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", fontFamily: D, fontSize: 44, letterSpacing: -1 }}>
+        <div style={{ display: "flex", alignItems: "center", fontFamily: D, fontSize: 44, letterSpacing: -1 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img src={MARK_SRC} width={64} height={64} style={{ marginRight: 16 }} />
           <span style={{ color: C.pink }}>HEX</span>
           <span>ICIDAL</span>
         </div>

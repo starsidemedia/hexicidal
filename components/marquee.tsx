@@ -1,10 +1,10 @@
 const items = [
   "NEW VIDEO EVERY WEEK",
-  "JANK > WINNING",
-  "MTG MEMES",
-  "SUBSCRIBE OR GET MILLED",
-  "TAP OUT FOR CONTENT",
-  "DEGENERATE DECKS ONLY",
+  "EVERY CARD PRICED",
+  "PAID VS. PULLED",
+  "MAGIC + POKÉMON",
+  "IS IT WORTH CRACKING?",
+  "RECEIPTS, NOT VIBES",
 ];
 
 export default function Marquee({ color = "bg-pop-pink" }: { color?: string }) {

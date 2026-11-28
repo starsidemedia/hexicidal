@@ -1,4 +1,5 @@
 import { site, links } from "@/lib/site-config";
+import { Wordmark } from "./logo";
 import { YouTubeIcon, InstagramIcon, TikTokIcon, PatreonIcon } from "./icons";
 
 const socialIcons = [
@@ -13,8 +14,8 @@ export default function Footer() {
     <footer className="border-t-[3px] border-ink bg-ink text-cream">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="flex flex-col items-center gap-6 text-center">
-          <a href="/" className="font-display text-3xl font-black uppercase tracking-tight">
-            <span className="text-pop-pink">HEX</span>ICIDAL
+          <a href="/" aria-label={site.name}>
+            <Wordmark className="text-3xl" />
           </a>
 
           <div className="flex gap-3">

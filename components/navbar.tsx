@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site, links } from "@/lib/site-config";
+import { Wordmark } from "./logo";
 
 const navItems = [
   { label: "Pull Tracker", href: "/pulls" },
@@ -17,9 +18,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b-[3px] border-ink bg-cream/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <a href="/" className="font-display text-xl font-black uppercase tracking-tight sm:text-2xl">
-          <span className="text-pop-pink">HEX</span>
-          <span>ICIDAL</span>
+        <a href="/" aria-label={site.name}>
+          <Wordmark className="text-xl sm:text-2xl" />
         </a>
 
         <nav className="hidden items-center gap-1 md:flex">

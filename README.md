@@ -1,6 +1,6 @@
 # HEXICIDAL
 
-Personal creator-brand site for **Hexicidal** — MTG memes, YouTube / TikTok / Instagram videos, Patreon & donations.
+Personal creator-brand site for **Hexicidal** — Magic and Pokémon pack openings with every card priced, YouTube / TikTok / Instagram videos, Patreon & donations.
 
 Built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**. Deployed on **Vercel**.
 

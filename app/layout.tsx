@@ -19,13 +19,13 @@ const body = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — MTG Memes & Chaos`,
+    default: `${site.name} — Pack Openings, Every Card Priced`,
     template: `%s — ${site.name}`,
   },
   description: site.description,
-  keywords: ["MTG", "Magic the Gathering", "memes", "YouTube", "TikTok", "Instagram", "Hexicidal"],
+  keywords: ["MTG", "Magic the Gathering", "Pokémon TCG", "pack opening", "pull tracker", "card prices", "Hexicidal"],
   openGraph: {
-    title: `${site.name} — MTG Memes & Chaos`,
+    title: `${site.name} — Pack Openings, Every Card Priced`,
     description: site.description,
     url: site.url,
     siteName: site.name,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — MTG Memes & Chaos`,
+    title: `${site.name} — Pack Openings, Every Card Priced`,
     description: site.description,
   },
 };
