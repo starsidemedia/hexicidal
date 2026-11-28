@@ -1,7 +1,6 @@
 import { site, aboutBullets } from "@/lib/site-config";
 import fs from "node:fs";
 import path from "node:path";
-import { SparkIcon } from "./icons";
 import { LogoMark } from "./logo";
 
 // Shows /public/portrait.jpg once it exists; until then, a brand badge instead of a placeholder.
@@ -34,13 +33,13 @@ export default function About() {
           </h2>
           <p className="mt-4 font-body text-lg font-medium">
             {site.description}
-            {site.creatorName ? ` I'm ${site.creatorName} — nice to meet you.` : ""}
+            {site.creatorName ? ` I'm ${site.creatorName}.` : ""}
           </p>
 
           <ul className="mt-6 space-y-3">
             {aboutBullets.map((b, i) => (
               <li key={i} className="flex items-start gap-3 font-body font-medium">
-                <SparkIcon className="mt-1 h-5 w-5 shrink-0 text-pop-pink" />
+                <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-sm bg-pop-pink" aria-hidden="true" />
                 <span>{b}</span>
               </li>
             ))}

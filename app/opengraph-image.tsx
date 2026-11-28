@@ -10,7 +10,7 @@ export default function Image() {
   const t = totals(getOpenings());
   return new ImageResponse(
     (
-      <OgFrame kicker="New vids weekly">
+      <OgFrame kicker="New videos weekly">
         <div style={{ display: "flex", fontSize: 76, fontFamily: DISPLAY, lineHeight: 1, textTransform: "uppercase" }}>
           Pack openings,
         </div>

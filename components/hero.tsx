@@ -1,18 +1,14 @@
 import { site, links } from "@/lib/site-config";
-import { YouTubeIcon, PatreonIcon, HeartIcon, SparkIcon } from "./icons";
+import { YouTubeIcon, PatreonIcon, HeartIcon } from "./icons";
 import { LogoMark } from "./logo";
 
 export default function Hero() {
   return (
     <section id="top" className="dots relative overflow-hidden border-b-[3px] border-ink">
-      {/* floating spark accents */}
-      <SparkIcon className="absolute left-6 top-10 hidden h-10 w-10 animate-float text-pop-purple sm:block" />
-      <SparkIcon className="absolute right-10 top-24 hidden h-8 w-8 animate-float text-pop-cyan sm:block" />
-      <SparkIcon className="absolute bottom-10 left-1/4 hidden h-6 w-6 animate-float text-pop-pink sm:block" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-[1.2fr_1fr]">
         <div>
-          <span className="pill mb-5 -rotate-2 bg-pop-yellow">★ Magic + Pokémon ★</span>
+          <span className="pill mb-5 -rotate-2 bg-pop-yellow">Magic &amp; Pokémon</span>
 
           <h1 className="font-display text-6xl font-black uppercase leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
             <span className="block">HEXI</span>
@@ -45,7 +41,7 @@ export default function Hero() {
             </div>
           </div>
           <div className="card absolute -bottom-5 -left-5 -rotate-3 bg-pop-lime px-4 py-2">
-            <span className="font-display text-sm font-black uppercase">⚡ New vids weekly</span>
+            <span className="font-display text-sm font-black uppercase">New videos every week</span>
           </div>
         </div>
       </div>

@@ -16,7 +16,7 @@ export default function Image({ params }: { params: { slug: string } }) {
   const top = o ? [...o.cards].filter((c) => c.price !== null).sort((a, b) => (b.price ?? 0) - (a.price ?? 0))[0] : undefined;
   return new ImageResponse(
     (
-      <OgFrame kicker="Is it worth cracking?" footer={`hexicidal.com/pulls/${params.slug}`}>
+      <OgFrame kicker="Pull Tracker" footer={`hexicidal.com/pulls/${params.slug}`}>
         <div
           style={{
             display: "flex",

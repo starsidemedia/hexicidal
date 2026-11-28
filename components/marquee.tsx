@@ -1,10 +1,9 @@
 const items = [
   "NEW VIDEO EVERY WEEK",
-  "EVERY CARD PRICED",
+  "MAGIC & POKÉMON",
+  "EVERY PULL PRICED",
+  "PACKS, BOXES & SECRET LAIRS",
   "PAID VS. PULLED",
-  "MAGIC + POKÉMON",
-  "IS IT WORTH CRACKING?",
-  "RECEIPTS, NOT VIBES",
 ];
 
 export default function Marquee({ color = "bg-pop-pink" }: { color?: string }) {
@@ -16,7 +15,7 @@ export default function Marquee({ color = "bg-pop-pink" }: { color?: string }) {
             {items.map((item, i) => (
               <li key={`${dup}-${i}`} className="flex items-center font-display text-lg font-black uppercase tracking-wide text-white sm:text-2xl">
                 <span className="px-6">{item}</span>
-                <span className="text-2xl">✦</span>
+                <span className="text-2xl opacity-60">/</span>
               </li>
             ))}
           </ul>
