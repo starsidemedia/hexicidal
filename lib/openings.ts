@@ -54,8 +54,33 @@ export function getOpenings(): Opening[] {
   return fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Opening)
+    .map((f) => tidy(JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Opening))
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+}
+
+// ---------------------------------------------------------------------------
+//  Name cleanup: the dashboard sometimes publishes raw job names
+//  ("MB2_Pack_17", "mystery_booster_2_pack_1"). Tidy them for display and
+//  so every pack of a product groups under one series. Files stay untouched.
+// ---------------------------------------------------------------------------
+const SERIES_ALIASES: Record<string, string> = {
+  mb2: "Mystery Booster 2",
+};
+
+function cleanName(raw: string): string {
+  let s = raw.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+  if (s === s.toLowerCase()) s = s.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  const [first, ...rest] = s.split(" ");
+  const alias = SERIES_ALIASES[first.toLowerCase()];
+  return alias ? [alias, ...rest].join(" ") : s;
+}
+
+function cleanSeries(raw: string): string {
+  return cleanName(raw).replace(/\s+pack\s+\d+$/i, "").trim();
+}
+
+function tidy(o: Opening): Opening {
+  return { ...o, title: cleanName(o.title), series: cleanSeries(o.series) };
 }
 
 export function getOpening(slug: string): Opening | undefined {
