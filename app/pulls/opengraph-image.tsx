@@ -10,7 +10,7 @@ export default function Image() {
   const t = totals(getOpenings());
   return new ImageResponse(
     (
-      <OgFrame kicker="Receipts, not vibes" footer="hexicidal.com/pulls">
+      <OgFrame kicker="Every opening" footer="hexicidal.com/pulls">
         <div style={{ display: "flex", fontSize: 92, fontFamily: DISPLAY, lineHeight: 1, textTransform: "uppercase" }}>
           Pull <span style={{ color: C.pink, marginLeft: 24 }}>Tracker</span>
         </div>

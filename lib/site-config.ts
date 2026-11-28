@@ -85,7 +85,7 @@ export const supportTiers = [
 //  ABOUT  — bullet facts shown on the about section
 // ---------------------------------------------------------------------------
 export const aboutBullets = [
-  "Card prices and market moves for Magic and Pokémon — where the value actually is.",
+  "Card prices and market moves for Magic and Pokémon, and where the value actually is.",
   "Regular unboxing videos across sealed product, collector boosters, and singles.",
   "Straightforward takes. No fluff.",
   "New videos every week across YouTube, TikTok, and Instagram.",

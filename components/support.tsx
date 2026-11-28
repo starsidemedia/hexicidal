@@ -38,7 +38,7 @@ export default function Support() {
               <ul className="mt-4 flex-1 space-y-2">
                 {tier.perks.map((perk) => (
                   <li key={perk} className="flex items-start gap-2 font-body text-sm font-medium">
-                    <span className="text-pop-pink">✦</span> {perk}
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-sm bg-pop-pink" aria-hidden="true" /> {perk}
                   </li>
                 ))}
               </ul>

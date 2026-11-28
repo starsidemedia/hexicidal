@@ -24,13 +24,13 @@ export default function PullsPage() {
 
       <section className="dots border-b-[3px] border-ink">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <span className="pill mb-5 -rotate-2 bg-pop-yellow">★ Receipts, not vibes ★</span>
+          <span className="pill mb-5 -rotate-2 bg-pop-yellow">Updated after every opening</span>
           <h1 className="font-display text-5xl font-black uppercase leading-[0.9] tracking-tight sm:text-7xl">
             <span className="block">Pull</span>
             <span className="block text-pop-pink stroke-ink">Tracker</span>
           </h1>
           <p className="mt-5 max-w-xl font-body text-lg font-medium">
-            Every opening on the channel, priced card by card. Paid vs. pulled, product by product — so you can see
+            Every opening on the channel, priced card by card. Paid vs. pulled, product by product, so you can see
             what&apos;s actually worth cracking.
           </p>
         </div>

@@ -49,7 +49,7 @@ export default function Socials() {
           </span>
         </h2>
         <p className="mt-3 font-body text-base font-medium text-ink/60 sm:text-lg">
-          Every opening, on every platform.
+          Watch wherever you like.
         </p>
       </div>
 

@@ -29,6 +29,11 @@ const nextConfig = {
   async redirects() {
     return pullRedirects();
   },
+  // Brand images (avatar, banners) can be fetched from other sites, e.g. when
+  // uploading them to a social profile from the browser.
+  async headers() {
+    return [{ source: "/brand/:file*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] }];
+  },
 };
 
 export default nextConfig;
