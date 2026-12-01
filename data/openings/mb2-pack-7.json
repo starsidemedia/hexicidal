@@ -1,0 +1,182 @@
+{
+  "slug": "mb2-pack-7",
+  "title": "MB2_Pack_7",
+  "series": "MB2_Pack_7",
+  "game": "mtg",
+  "kind": "pack",
+  "foil": false,
+  "date": "2026-11-13",
+  "pricesAsOf": "2026-12-01",
+  "paid": 13.99,
+  "total": 23.99,
+  "profit": 10.0,
+  "cards": [
+    {
+      "name": "DECKMASTER",
+      "printing": "",
+      "set": "",
+      "cn": "",
+      "price": null,
+      "image": "",
+      "scryfall": "",
+      "hit": false
+    },
+    {
+      "name": "Tireless Tribe",
+      "printing": "The List (PLST #ODY-56)",
+      "set": "plst",
+      "cn": "ODY-56",
+      "price": 0.69,
+      "image": "https://cards.scryfall.io/normal/front/5/6/56f97364-affb-47d4-be35-27f4e25c43fb.jpg?1783910336",
+      "scryfall": "https://scryfall.com/card/plst/ODY-56/tireless-tribe",
+      "hit": false
+    },
+    {
+      "name": "Surge of Salvation",
+      "printing": "The List (PLST #MOM-41)",
+      "set": "plst",
+      "cn": "MOM-41",
+      "price": 0.34,
+      "image": "https://cards.scryfall.io/normal/front/9/4/949eb546-1e2c-4622-8b1e-dad9d430dd54.jpg?1783910374",
+      "scryfall": "https://scryfall.com/card/plst/MOM-41/surge-of-salvation",
+      "hit": false
+    },
+    {
+      "name": "Zephid's Embrace",
+      "printing": "The List (PLST #USG-114)",
+      "set": "plst",
+      "cn": "USG-114",
+      "price": 0.16,
+      "image": "https://cards.scryfall.io/normal/front/3/4/34aaaff7-6214-4c80-bbbc-7d844113ef45.jpg?1783910204",
+      "scryfall": "https://scryfall.com/card/plst/USG-114/zephids-embrace",
+      "hit": false
+    },
+    {
+      "name": "Rush of Knowledge",
+      "printing": "The List (PLST #SCG-49)",
+      "set": "plst",
+      "cn": "SCG-49",
+      "price": 0.16,
+      "image": "https://cards.scryfall.io/normal/front/e/0/e0e63840-873e-43af-84e0-96d577a065f8.jpg?1783910354",
+      "scryfall": "https://scryfall.com/card/plst/SCG-49/rush-of-knowledge",
+      "hit": false
+    },
+    {
+      "name": "Keeper of the Dead",
+      "printing": "The List (PLST #EXO-65)",
+      "set": "plst",
+      "cn": "EXO-65",
+      "price": 0.23,
+      "image": "https://cards.scryfall.io/normal/front/8/d/8d4f2470-ee7b-4db7-bef8-0546bae54b77.jpg?1783910316",
+      "scryfall": "https://scryfall.com/card/plst/EXO-65/keeper-of-the-dead",
+      "hit": false
+    },
+    {
+      "name": "Shambling Ghast",
+      "printing": "The List (PLST #AFR-119)",
+      "set": "plst",
+      "cn": "AFR-119",
+      "price": 0.34,
+      "image": "https://cards.scryfall.io/normal/front/9/1/918c77ce-cf06-4790-b493-bfa6a52ac7c9.jpg?1783910193",
+      "scryfall": "https://scryfall.com/card/plst/AFR-119/shambling-ghast",
+      "hit": false
+    },
+    {
+      "name": "Embereth Shieldbreaker // Battle Display",
+      "printing": "The List (PLST #ELD-122)",
+      "set": "plst",
+      "cn": "ELD-122",
+      "price": 0.11,
+      "image": "https://cards.scryfall.io/normal/front/9/8/9823f7c1-577b-4865-b1c1-55dc31bd1e29.jpg?1783910182",
+      "scryfall": "https://scryfall.com/card/plst/ELD-122/embereth-shieldbreaker-battle-display",
+      "hit": false
+    },
+    {
+      "name": "Bolt Bend",
+      "printing": "The List (PLST #WAR-115)",
+      "set": "plst",
+      "cn": "WAR-115",
+      "price": 3.41,
+      "image": "https://cards.scryfall.io/normal/front/8/3/83e25127-9e01-4eef-b0ea-4670ed16a59d.jpg?1783910200",
+      "scryfall": "https://scryfall.com/card/plst/WAR-115/bolt-bend",
+      "hit": true
+    },
+    {
+      "name": "Primal Growth",
+      "printing": "The List (PLST #PLS-87)",
+      "set": "plst",
+      "cn": "PLS-87",
+      "price": 0.24,
+      "image": "https://cards.scryfall.io/normal/front/1/2/12aea94d-a4a2-4b6b-a78f-5b8c03410baf.jpg?1783910258",
+      "scryfall": "https://scryfall.com/card/plst/PLS-87/primal-growth",
+      "hit": false
+    },
+    {
+      "name": "Restock",
+      "printing": "The List (PLST #M15-195)",
+      "set": "plst",
+      "cn": "M15-195",
+      "price": 0.11,
+      "image": "https://cards.scryfall.io/normal/front/8/8/88afb976-bc4f-422d-878a-f08315fb93e5.jpg?1783909938",
+      "scryfall": "https://scryfall.com/card/plst/M15-195/restock",
+      "hit": false
+    },
+    {
+      "name": "Opulent Palace",
+      "printing": "The List (PLST #KTK-238)",
+      "set": "plst",
+      "cn": "KTK-238",
+      "price": 0.29,
+      "image": "https://cards.scryfall.io/normal/front/d/8/d85f1f7c-5a63-4f4c-b3c8-cd48cccfc6e3.jpg?1783916557",
+      "scryfall": "https://scryfall.com/card/plst/KTK-238/opulent-palace",
+      "hit": false
+    },
+    {
+      "name": "Elsha of the Infinite",
+      "printing": "The List (PLST #2X2-208)",
+      "set": "plst",
+      "cn": "2X2-208",
+      "price": 0.21,
+      "image": "https://cards.scryfall.io/normal/front/a/3/a31dc734-a19d-4d45-a8e1-9fb7932a1461.jpg?1783909921",
+      "scryfall": "https://scryfall.com/card/plst/2X2-208/elsha-of-the-infinite",
+      "hit": false
+    },
+    {
+      "name": "Thornbite Staff",
+      "printing": "Mystery Booster 2 (MB2 #99)",
+      "set": "mb2",
+      "cn": "99",
+      "price": 13.69,
+      "image": "https://cards.scryfall.io/normal/front/c/9/c925965e-3788-4abb-b671-1b61ece27895.jpg?1783910589",
+      "scryfall": "https://scryfall.com/card/mb2/99/thornbite-staff",
+      "hit": true
+    },
+    {
+      "name": "Temporal Manipulation",
+      "printing": "Mystery Booster 2 (MB2 #174)",
+      "set": "mb2",
+      "cn": "174",
+      "price": 3.75,
+      "image": "https://cards.scryfall.io/normal/front/a/a/aad6e9c1-76c5-4a63-ac5e-d5b012c3dde1.jpg?1783910566",
+      "scryfall": "https://scryfall.com/card/mb2/174/temporal-manipulation",
+      "hit": true
+    },
+    {
+      "name": "Who's That Praetor?",
+      "printing": "Mystery Booster 2 (MB2 #506)",
+      "set": "mb2",
+      "cn": "506",
+      "price": 0.26,
+      "image": "https://cards.scryfall.io/normal/front/5/b/5bf7cea4-033f-417b-9cd3-689b926b135e.jpg?1783910538",
+      "scryfall": "https://scryfall.com/card/mb2/506/whos-that-praetor%3F",
+      "hit": false
+    }
+  ],
+  "posts": {
+    "tiktok": "https://www.tiktok.com/@hexicidal/video/7714259763151785246",
+    "youtube": "https://youtube.com/shorts/p8uB42uIOZA?feature=share",
+    "instagram": "https://www.instagram.com/reel/DgZnzcPhFj0/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+  },
+  "youtubeId": "p8uB42uIOZA",
+  "tiktokId": "7714259763151785246"
+}
