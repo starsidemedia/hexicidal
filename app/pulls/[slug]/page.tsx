@@ -5,7 +5,9 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { YouTubeIcon, TikTokIcon, InstagramIcon } from "@/components/icons";
 import { CardTile, KindPill, PricesNote, ProfitBadge, StatTile, SupportBox } from "@/components/pull-ui";
-import { gameOf, getOpening, getOpenings, money, prettyDate } from "@/lib/openings";
+import { InvestmentBadge, ValueChart } from "@/components/investment";
+import { pct } from "@/lib/value";
+import { gameOf, getOpening, getOpenings, money, prettyDate, signed } from "@/lib/openings";
 
 type Props = { params: { slug: string } };
 
@@ -16,8 +18,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const o = getOpening(params.slug);
   if (!o) return {};
-  const verdict =
-    o.profit === null ? `worth ${money(o.total)}` : `${money(o.total)} pulled vs ${money(o.paid ?? 0)} paid`;
+  const inv = o.investment;
+  const verdict = inv?.releasePrice
+    ? `released at ${money(inv.releasePrice)}, worth ${money(inv.value)} today (${pct(inv.changePct)})`
+    : o.profit === null
+      ? `worth ${money(o.total)}`
+      : `${money(o.total)} pulled vs ${money(o.paid ?? 0)} paid`;
   return {
     title: o.title,
     description: `${o.title}: ${o.cards.length} cards, ${verdict}. Every card priced.`,
@@ -27,7 +33,10 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function OpeningPage({ params }: Props) {
   const o = getOpening(params.slug);
   if (!o) notFound();
-  const cards = [...o.cards].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+  const inv = o.investment;
+  const cards = o.cards
+    .map((card, i) => ({ card, move: inv?.moves[i] }))
+    .sort((a, b) => (b.card.price ?? -1) - (a.card.price ?? -1));
 
   return (
     <main>
@@ -46,7 +55,7 @@ export default function OpeningPage({ params }: Props) {
             {o.title}
           </h1>
           <div className="mt-5">
-            <ProfitBadge profit={o.profit} big />
+            {inv ? <InvestmentBadge inv={inv} big /> : <ProfitBadge profit={o.profit} big />}
           </div>
         </div>
       </section>
@@ -54,9 +63,39 @@ export default function OpeningPage({ params }: Props) {
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[1fr_320px]">
           <div className="grid grid-cols-2 content-start gap-5 sm:grid-cols-3">
-            <StatTile label="Cards" value={String(o.cards.length)} color="bg-pop-cyan" tilt="-rotate-1" />
-            <StatTile label="Pulled" value={money(o.total)} color="bg-pop-yellow" tilt="rotate-1" />
-            <StatTile label="Paid" value={o.paid !== null ? money(o.paid) : "—"} tilt="-rotate-1" />
+            {inv ? (
+              <>
+                <StatTile
+                  label="Release price"
+                  value={inv.releasePrice !== null ? money(inv.releasePrice) : "—"}
+                  tilt="-rotate-1"
+                  note={inv.releasedAt ? `Released ${prettyDate(inv.releasedAt)}` : undefined}
+                />
+                <StatTile
+                  label="Worth today"
+                  value={money(inv.value)}
+                  color="bg-pop-yellow"
+                  tilt="rotate-1"
+                  note={`${o.cards.length} cards · ${prettyDate(inv.asOf)}`}
+                />
+                <StatTile
+                  label="Since release"
+                  value={pct(inv.changePct)}
+                  color={(inv.change ?? 0) >= 0 ? "bg-pop-lime" : "bg-pop-pink"}
+                  tilt="-rotate-1"
+                  note={inv.change !== null ? `${signed(inv.change)}` : undefined}
+                />
+                <div className="col-span-2 sm:col-span-3">
+                  <ValueChart inv={inv} />
+                </div>
+              </>
+            ) : (
+              <>
+                <StatTile label="Cards" value={String(o.cards.length)} color="bg-pop-cyan" tilt="-rotate-1" />
+                <StatTile label="Pulled" value={money(o.total)} color="bg-pop-yellow" tilt="rotate-1" />
+                <StatTile label="Paid" value={o.paid !== null ? money(o.paid) : "—"} tilt="-rotate-1" />
+              </>
+            )}
             <div className="col-span-2 flex flex-wrap gap-3 sm:col-span-3">
               {o.posts.youtube && (
                 <a href={o.posts.youtube} target="_blank" rel="noopener noreferrer" className="btn bg-pop-pink text-white">
@@ -102,10 +141,14 @@ export default function OpeningPage({ params }: Props) {
           <h2 className="font-display text-3xl font-black uppercase sm:text-4xl">
             Every <span className="text-pop-pink">card</span>
           </h2>
-          <p className="mt-2 font-body font-medium text-ink/60">Most valuable first. Tap a card for its price page, or hit Buy to grab your own copy.</p>
+          <p className="mt-2 font-body font-medium text-ink/60">
+            {inv
+              ? "Today's prices, most valuable first. Each card shows how it has moved since it was first priced."
+              : "Most valuable first. Tap a card for its price page, or hit Buy to grab your own copy."}
+          </p>
           <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-            {cards.map((c, i) => (
-              <CardTile key={`${c.name}-${i}`} card={c} game={gameOf(o)} index={i} />
+            {cards.map(({ card, move }, i) => (
+              <CardTile key={`${card.name}-${i}`} card={card} game={gameOf(o)} index={i} move={move} />
             ))}
           </div>
           <div className="mt-12">

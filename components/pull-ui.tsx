@@ -2,6 +2,8 @@ import Link from "next/link";
 import { GAMES, gameOf, money, signed, type Game, type Opening, type PullCard } from "@/lib/openings";
 import { buyCardUrl, buyProductUrl, buyRel, hasAffiliate } from "@/lib/buy";
 import { links } from "@/lib/site-config";
+import { MoveLine } from "@/components/investment";
+import type { CardMove } from "@/lib/value";
 
 export function StatTile({
   label,
@@ -62,11 +64,13 @@ export function CardTile({
   opening,
   game,
   index = 0,
+  move,
 }: {
   card: PullCard;
   opening?: Opening;
   game?: Game;
   index?: number;
+  move?: CardMove; // Secret Lairs: the card's price move since it was first priced
 }) {
   const g = game ?? (opening ? gameOf(opening) : "mtg");
   const tilt = index % 3 === 0 ? "rotate-1" : index % 3 === 1 ? "-rotate-1" : "rotate-0";
@@ -108,6 +112,7 @@ export function CardTile({
             Buy
           </a>
         </div>
+        {move && <MoveLine move={move} />}
         {opening && (
           <div className="mt-1">
             <Link href={`/pulls/${opening.slug}`} className="block truncate font-body text-xs font-bold text-pop-pink hover:underline">

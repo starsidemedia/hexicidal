@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { featuredVideos, featuredTikToks } from "@/lib/site-config";
+import { withCurrentValue, type Investment } from "@/lib/value";
 
 export type Game = "mtg" | "pokemon" | "riftbound";
 
@@ -45,6 +46,9 @@ export type Opening = {
   posts: { youtube?: string; tiktok?: string; instagram?: string };
   youtubeId?: string;
   tiktokId?: string;
+  // Secret Lairs only: release price vs. value today (cards, total and profit
+  // above are already today's values for them).
+  investment?: Investment;
 };
 
 const DIR = path.join(process.cwd(), "data", "openings");
@@ -54,7 +58,7 @@ export function getOpenings(): Opening[] {
   return fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => tidy(JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Opening))
+    .map((f) => withCurrentValue(tidy(JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Opening)))
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
 
@@ -149,6 +153,7 @@ export function seriesStats(list: Opening[]): SeriesStats[] {
 
 export function biggestHits(list: Opening[], n: number) {
   return list
+    .filter((o) => o.kind !== "secret-lair") // Secret Lairs are tracked as investments, not hits
     .flatMap((o) => o.cards.filter((c) => c.price !== null).map((card) => ({ card, opening: o })))
     .sort((a, b) => (b.card.price ?? 0) - (a.card.price ?? 0))
     .slice(0, n);

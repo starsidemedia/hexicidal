@@ -4,6 +4,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import Marquee from "@/components/marquee";
 import { CardTile, KindPill, PricesNote, ProfitBadge, StatTile } from "@/components/pull-ui";
+import { InvestmentBadge } from "@/components/investment";
+import { pct } from "@/lib/value";
 import { biggestHits, gameOf, getOpenings, money, prettyDate, seriesStats, signed, totals } from "@/lib/openings";
 
 export const metadata: Metadata = {
@@ -64,7 +66,49 @@ export default function PullsPage() {
               </h2>
               <p className="mt-2 font-body font-medium text-ink/60">Average opening, and how often it beats its price.</p>
               <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {series.map((s, i) => (
+                {series.map((s, i) => {
+                  const lairs = s.kind === "secret-lair"
+                    ? openings.filter((o) => o.investment && o.series === s.series && gameOf(o) === s.game && o.paid !== null)
+                    : [];
+                  if (lairs.length) {
+                    const cost = lairs.reduce((n, o) => n + (o.paid ?? 0), 0);
+                    const worth = lairs.reduce((n, o) => n + o.total, 0);
+                    const best = [...lairs].sort((a, b) => (b.investment?.changePct ?? 0) - (a.investment?.changePct ?? 0))[0];
+                    return (
+                      <div key={`${s.game}-${s.series}`} className={`card flex flex-col bg-pop-purple/10 p-6 ${i % 2 ? "-rotate-1" : "rotate-1"}`}>
+                        <div className="flex items-start justify-between gap-3">
+                          <p className="font-display text-xl font-black uppercase leading-tight">{s.series}</p>
+                          <KindPill o={{ kind: s.kind, foil: false, game: s.game }} />
+                        </div>
+                        <p className="mt-1 font-body text-sm font-medium text-ink/60">
+                          {lairs.length} drop{lairs.length === 1 ? "" : "s"}, tracked like an investment
+                        </p>
+                        <dl className="mt-4 grid grid-cols-2 gap-3 font-body">
+                          <div>
+                            <dt className="text-xs font-bold uppercase text-ink/50">Cost at release</dt>
+                            <dd className="font-display text-2xl font-black">{money(cost)}</dd>
+                          </div>
+                          <div>
+                            <dt className="text-xs font-bold uppercase text-ink/50">Worth today</dt>
+                            <dd className="font-display text-2xl font-black">{money(worth)}</dd>
+                          </div>
+                        </dl>
+                        <div className="mt-4 flex flex-wrap items-center gap-2">
+                          <span className={`inline-block rounded-lg border-[3px] border-ink px-2 py-0.5 font-display text-xs font-black uppercase ${worth >= cost ? "bg-pop-lime" : "bg-pop-pink text-white"}`}>
+                            {worth >= cost ? "▲" : "▼"} {pct((worth - cost) / cost)} since release
+                          </span>
+                          <span className="font-body text-sm font-bold">{signed(worth - cost)}</span>
+                        </div>
+                        {best?.investment && (
+                          <p className="mt-auto pt-4 font-body text-sm font-medium">
+                            Best performer: <span className="font-bold">{best.title.replace(/^Secret Lair - /, "")}</span> ·{" "}
+                            {pct(best.investment.changePct)}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  }
+                  return (
                   <div key={`${s.game}-${s.series}`} className={`card flex flex-col p-6 ${i % 2 ? "-rotate-1" : "rotate-1"}`}>
                     <div className="flex items-start justify-between gap-3">
                       <p className="font-display text-xl font-black uppercase leading-tight">{s.series}</p>
@@ -98,7 +142,8 @@ export default function PullsPage() {
                       </p>
                     )}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </section>
@@ -151,11 +196,20 @@ export default function PullsPage() {
                         {o.title}
                       </p>
                       <p className="mt-1 font-body text-sm font-medium">
-                        {o.cards.length} cards · worth <span className="font-bold">{money(o.total)}</span>
-                        {o.paid !== null && <> · paid {money(o.paid)}</>}
+                        {o.investment ? (
+                          <>
+                            {o.paid !== null && <>released at {money(o.paid)} · </>}worth{" "}
+                            <span className="font-bold">{money(o.total)}</span> today
+                          </>
+                        ) : (
+                          <>
+                            {o.cards.length} cards · worth <span className="font-bold">{money(o.total)}</span>
+                            {o.paid !== null && <> · paid {money(o.paid)}</>}
+                          </>
+                        )}
                       </p>
                       <div className="mt-2">
-                        <ProfitBadge profit={o.profit} />
+                        {o.investment ? <InvestmentBadge inv={o.investment} /> : <ProfitBadge profit={o.profit} />}
                       </div>
                     </div>
                   </Link>
