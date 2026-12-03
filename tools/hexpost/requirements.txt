@@ -1,0 +1,5 @@
+requests>=2.31
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.2
+vercel-blob>=0.5.0
+tzdata>=2024.1  # time zones on Windows
