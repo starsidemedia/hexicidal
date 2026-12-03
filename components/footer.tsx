@@ -39,6 +39,11 @@ export default function Footer() {
             </a>
           )}
 
+          <nav className="flex gap-4 font-body text-xs font-semibold text-cream/60">
+            <a href="/privacy" className="hover:text-pop-yellow">Privacy</a>
+            <a href="/terms" className="hover:text-pop-yellow">Terms</a>
+          </nav>
+
           <p className="font-body text-xs text-cream/50">
             © {new Date().getFullYear()} {site.name}. Not affiliated with Wizards of the Coast, The Pokémon Company or Riot Games.
           </p>
