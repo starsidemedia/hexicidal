@@ -1,0 +1,36 @@
+name: Secret Lair values
+
+# Once a day: re-price every Secret Lair opening on Scryfall and record its
+# value in data/value-history/. Vercel redeploys the site from the commit.
+on:
+  schedule:
+    - cron: "23 15 * * *" # 7:23 AM Pacific (after Scryfall's daily price refresh)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-history
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-price Secret Lairs
+        run: python scripts/value_history.py
+      - name: Commit if anything changed
+        run: |
+          git add data/value-history
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "hexicidal-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Secret Lair values: $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

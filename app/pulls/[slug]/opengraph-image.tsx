@@ -30,16 +30,19 @@ export default function Image({ params }: { params: { slug: string } }) {
         </div>
         {o && (
           <div style={{ display: "flex", marginTop: 30, alignItems: "flex-end" }}>
-            <Stat label="Pulled" value={money(o.total)} bg={C.yellow} />
-            {o.paid !== null && <Stat label="Paid" value={money(o.paid)} bg="#ffffff" />}
-            {o.profit !== null && (
+            <Stat label={o.investment ? "Worth today" : "Pulled"} value={money(o.total)} bg={C.yellow} />
+            {o.paid !== null && <Stat label={o.investment ? "Release" : "Paid"} value={money(o.paid)} bg="#ffffff" />}
+            {o.investment && o.investment.changePct !== null ? (
+              <Stat label="Since release" value={`${o.investment.changePct >= 0 ? "+" : ""}${(o.investment.changePct * 100).toFixed(1)}%`}
+                bg={o.investment.changePct >= 0 ? C.lime : C.pink} />
+            ) : o.profit !== null && (
               <Stat label={o.profit >= 0 ? "Profit" : "Loss"} value={signed(o.profit)} bg={o.profit >= 0 ? C.lime : C.pink} />
             )}
           </div>
         )}
         {top && (
           <div style={{ display: "flex", fontSize: 30, fontWeight: 700, marginTop: 26 }}>
-            Top pull: {top.name} ({money(top.price ?? 0)})
+            {o?.investment ? "Top card" : "Top pull"}: {top.name} ({money(top.price ?? 0)})
           </div>
         )}
       </OgFrame>
