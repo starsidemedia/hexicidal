@@ -22,35 +22,33 @@ At that time it posts to YouTube Shorts, TikTok and Instagram Reels by itself.
 which privacy levels are allowed on every post and uses public as soon as it's
 offered. Until then each TikTok post is marked "posted private".
 
-## Install (Windows, Python 3.12)
+## Where it runs
 
-```bat
-cd Z:\hexicidal\site\tools\hexpost
-py -m pip install -r requirements.txt
-setx HEXPOST_HOME Z:\hexicidal\posting
-py -m hexpost init
-```
+It's built into Hexicidal Studio (`Z:\hexicidal`): a copy of this package sits in
+`Z:\hexicidal\hexpost`, and `autopost.py` connects it to the **Publish** page,
+which gets an **Auto-post** panel (connect accounts, Approve & schedule, status,
+Retry, Cancel). Studio's launcher installs the packages in `requirements.txt`.
+Keys, sign-ins and the queue live in `Z:\hexicidal\posting` (keep it private).
 
-`init` writes `Z:\hexicidal\posting\config.json`. That folder holds your keys
-and sign-ins: keep it out of git and off shared drives.
+Once posts go live, their links are copied onto the opening's Publish page and
+its hexicidal.com page is updated.
 
 ## One-time setup per platform
 
 **YouTube**: Google Cloud Console → new project → enable *YouTube Data API v3*
 → OAuth consent screen (External; add yourself as a test user) → Credentials →
 *OAuth client ID*, type **Desktop app** → download the JSON to
-`posting\secrets\youtube_client_secret.json`. Then set the consent screen's
+`Z:\hexicidal\posting\secrets\youtube_client_secret.json`. Then set the consent screen's
 publishing status to **In production**: while it's in "Testing", Google expires
 the sign-in every 7 days. (An unverified app shows a warning screen at sign-in;
-that's expected for a personal tool.) Run `py -m hexpost signin youtube`.
+that's expected for a personal tool.) Then click **Connect** next to YouTube on the Auto-post panel.
 
 **Instagram**: the account must be a Professional account (Creator or
 Business). Meta for Developers → create app → add *Instagram* → *API setup
 with Instagram login* → add `https://www.hexicidal.com/oauth/callback` as the
 redirect URL → add the Instagram account as an Instagram tester and accept the
 invite in the Instagram app (Settings → Apps and websites). Put the Instagram
-app ID and secret in `config.json` under `instagram`. Run
-`py -m hexpost signin instagram`. Then Vercel → Storage → create a **Blob**
+app ID and secret in `config.json` under `instagram`. Click **Connect** next to Instagram. Then Vercel → Storage → create a **Blob**
 store with **public** access → copy its read-write token into `config.json`
 under `blob.token`.
 
@@ -58,16 +56,15 @@ under `blob.token`.
 *Content Posting API* (turn on **Direct Post**) → scopes `user.info.basic` and
 `video.publish` → redirect URI `https://www.hexicidal.com/oauth/callback` →
 verify hexicidal.com when asked. Put the client key and secret in
-`config.json` under `tiktok`. Run `py -m hexpost signin tiktok`. Submit the app
+`config.json` under `tiktok`. Click **Connect** next to TikTok. Submit the app
 for **audit** to unlock public posts.
 
 ## Posting automatically
 
-Run `py -m hexpost run` every 5 minutes:
-
-```bat
-schtasks /Create /TN "Hexicidal posting" /SC MINUTE /MO 5 /TR "cmd /c set HEXPOST_HOME=Z:\hexicidal\posting && py -m hexpost run >> Z:\hexicidal\posting\run.log 2>&1" /F
-```
+Studio checks for due posts every 5 minutes while it's open. **Keep posting when
+Studio is closed** (on the Auto-post panel) adds the Windows task "Hexicidal
+Auto-post", which runs `autopost_run.py` every 5 minutes and can wake the PC
+from sleep. Log: `Z:\hexicidal\posting\run.log`.
 
 ## Command line
 
