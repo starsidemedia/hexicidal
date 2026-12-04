@@ -43,14 +43,18 @@ publishing status to **In production**: while it's in "Testing", Google expires
 the sign-in every 7 days. (An unverified app shows a warning screen at sign-in;
 that's expected for a personal tool.) Then click **Connect** next to YouTube on the Auto-post panel.
 
-**Instagram**: the account must be a Professional account (Creator or
-Business). Meta for Developers → create app → add *Instagram* → *API setup
-with Instagram login* → add `https://www.hexicidal.com/oauth/callback` as the
-redirect URL → add the Instagram account as an Instagram tester and accept the
-invite in the Instagram app (Settings → Apps and websites). Put the Instagram
-app ID and secret in `config.json` under `instagram`. Click **Connect** next to Instagram. Then Vercel → Storage → create a **Blob**
-store with **public** access → copy its read-write token into `config.json`
-under `blob.token`.
+**Instagram** (Unified Login; apps owned by a business portfolio only offer
+this one): the account must be a Professional account (Creator or Business).
+Meta app → Use cases → Manage messaging & content on Instagram → Customize →
+*API setup with Unified login* → Create new configuration (keep
+`instagram_content_publish`; token expiry **Never** if offered) → Redirect URL
+`https://www.hexicidal.com/oauth/callback` → Use this configuration. Put the
+**Meta** App ID and App secret (App settings → Basic) and the configuration ID in
+`config.json` under `instagram` (Studio's Setup page does this). Click
+**Connect** next to Instagram. Then Vercel → Storage → create a **Blob** store
+with **public** access → copy its read-write token into `config.json` under
+`blob.token`. (For the older Instagram Login setup, set `instagram.login` to
+`"instagram"` and use the Instagram app ID/secret instead.)
 
 **TikTok**: TikTok for Developers → create app → add *Login Kit* and
 *Content Posting API* (turn on **Direct Post**) → scopes `user.info.basic` and

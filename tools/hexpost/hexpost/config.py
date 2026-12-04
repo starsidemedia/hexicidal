@@ -24,10 +24,16 @@ DEFAULTS: dict[str, Any] = {
         "category_id": "20",  # Gaming
     },
     "instagram": {
+        # "unified": Instagram API with Unified Login (Meta app ID/secret +
+        # config_id; apps owned by a business portfolio only get this one).
+        # "instagram": Instagram API with Instagram Login (Instagram app ID/secret).
+        "login": "unified",
         "app_id": "",
         "app_secret": "",
+        "config_id": "",
         "redirect_uri": "https://www.hexicidal.com/oauth/callback",
-        "graph_version": "v27.0",
+        "graph_version": "v27.0",           # graph.instagram.com (Instagram Login)
+        "facebook_graph_version": "v26.0",  # graph.facebook.com (Unified Login)
     },
     "tiktok": {
         "client_key": "",

@@ -113,3 +113,48 @@ def test_tiktok_public_when_allowed(home, video):
     out = tiktok.post(str(video), "caption", lambda s, x: None, poll=0)
     assert out["privacy"] == "PUBLIC_TO_EVERYONE" and out["note"] is None
     assert out["url"] == "https://www.tiktok.com/@hexicidal/video/7123"
+
+
+def _unified_config(home):
+    (home / "config.json").write_text(json.dumps({"instagram": {
+        "login": "unified", "app_id": "111", "app_secret": "sec", "config_id": "cfg9"}}), "utf-8")
+
+
+def test_unified_login_url(home):
+    _unified_config(home)
+    url = instagram.auth_url("hexpost-instagram-abc")
+    assert url.startswith("https://www.facebook.com/dialog/oauth?")
+    assert "client_id=111" in url and "config_id=cfg9" in url and "state=hexpost-instagram-abc" in url
+    assert "redirect_uri=https%3A%2F%2Fwww.hexicidal.com%2Foauth%2Fcallback" in url and "scope" not in url
+
+
+@responses.activate
+def test_unified_sign_in_and_post(home, video, monkeypatch):
+    _unified_config(home)
+    g = "https://graph.facebook.com/v26.0"
+    responses.get(f"{g}/oauth/access_token", json={"access_token": "SUAT", "token_type": "bearer"})
+    responses.get(f"{g}/me/assigned_instagram_accounts", json={"data": [{"id": "1784", "username": "hex_icidal"}]})
+    responses.get(f"{g}/debug_token", json={"data": {"expires_at": 0, "is_valid": True}})
+    tok = instagram.finish_sign_in("CODE#_")
+    assert tok["user_id"] == "1784" and tok["username"] == "hex_icidal" and tok["host"] == "facebook"
+    assert tok["expires_at"] is None
+    assert responses.calls[0].request.params["code"] == "CODE"
+
+    monkeypatch.setattr(instagram, "_host", lambda v: "https://x/v.mp4")
+    monkeypatch.setattr(instagram, "_unhost", lambda url: None)
+    responses.post(f"{g}/1784/media", json={"id": "c1"})
+    responses.get(f"{g}/c1", json={"status_code": "FINISHED"})
+    responses.post(f"{g}/1784/media_publish", json={"id": "m1"})
+    responses.get(f"{g}/m1", json={"permalink": "https://www.instagram.com/reel/xyz/"})
+    out = instagram.post(str(video), "cap", True, lambda s, x: None, poll=0)
+    assert out["url"] == "https://www.instagram.com/reel/xyz/"
+
+
+def test_unified_expired_token_asks_to_reconnect(home):
+    _unified_config(home)
+    signin.save_token(config.secret_path(instagram.TOKEN), {
+        "access_token": "T", "user_id": "1", "host": "facebook",
+        "expires_at": (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()})
+    import pytest
+    with pytest.raises(RuntimeError, match="Connect"):
+        instagram._token()
