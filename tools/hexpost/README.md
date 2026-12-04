@@ -16,7 +16,7 @@ At that time it posts to YouTube Shorts, TikTok and Instagram Reels by itself.
 | --- | --- | --- |
 | YouTube | Uploads right after approval, scheduled with YouTube's own publish time | No |
 | Instagram | Uploads the video to a temporary public link (Vercel Blob), publishes, deletes the link | Yes |
-| TikTok | Uploads from the PC at the posting time | Yes |
+| TikTok | Sends to your TikTok drafts from the PC at the posting time | Yes |
 
 **TikTok posts stay private until TikTok audits the app.** hexpost asks TikTok
 which privacy levels are allowed on every post and uses public as soon as it's
@@ -56,12 +56,16 @@ with **public** access → copy its read-write token into `config.json` under
 `blob.token`. (For the older Instagram Login setup, set `instagram.login` to
 `"instagram"` and use the Instagram app ID/secret instead.)
 
-**TikTok**: TikTok for Developers → create app → add *Login Kit* and
-*Content Posting API* (turn on **Direct Post**) → scopes `user.info.basic` and
-`video.publish` → redirect URI `https://www.hexicidal.com/oauth/callback` →
-verify hexicidal.com when asked. Put the client key and secret in
-`config.json` under `tiktok`. Click **Connect** next to TikTok. Submit the app
-for **audit** to unlock public posts.
+**TikTok** (default: sends to your drafts): TikTok for Developers → your app →
+platform **Web** (`https://www.hexicidal.com/`, verified with a signature file in
+`public/`) → *Login Kit* (redirect URI `https://www.hexicidal.com/oauth/callback`)
+and *Content Posting API* with Direct Post **off** → scopes `user.info.basic` and
+`video.upload`. Use a **sandbox** (your account as a target user) until TikTok
+approves the app. Put the client key and secret in `config.json` under `tiktok`
+and click **Connect**. At the posting time the video lands in your TikTok inbox;
+tap the notification, add a sound, paste the caption (Studio's **Copy caption**)
+and post. For Direct Post instead, set `tiktok.mode` to `"direct"`, turn Direct
+Post on and use `video.publish` (needs TikTok's audit for public posts).
 
 ## Posting automatically
 
