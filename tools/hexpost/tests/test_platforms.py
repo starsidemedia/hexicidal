@@ -92,7 +92,7 @@ def test_tiktok_unaudited_falls_back_to_private(home, video):
     responses.put("https://up.tiktok/u", status=201)
     responses.post(f"{api}/post/publish/status/fetch/", json={"data": {"status": "PUBLISH_COMPLETE", "publicaly_available_post_id": []}, "error": {"code": "ok"}})
     states = []
-    out = tiktok.post(str(video), "caption", lambda s, x: states.append(x), poll=0)
+    out = tiktok.post_direct(str(video), "caption", lambda s, x: states.append(x), poll=0)
     assert out["privacy"] == "SELF_ONLY" and "hasn't approved" in out["note"]
     init = json.loads(responses.calls[1].request.body)
     assert init["post_info"]["privacy_level"] == "SELF_ONLY"
@@ -110,7 +110,7 @@ def test_tiktok_public_when_allowed(home, video):
     responses.post(f"{api}/post/publish/video/init/", json={"data": {"publish_id": "p1", "upload_url": "https://up.tiktok/u"}, "error": {"code": "ok"}})
     responses.put("https://up.tiktok/u", status=201)
     responses.post(f"{api}/post/publish/status/fetch/", json={"data": {"status": "PUBLISH_COMPLETE", "publicaly_available_post_id": [7123]}, "error": {"code": "ok"}})
-    out = tiktok.post(str(video), "caption", lambda s, x: None, poll=0)
+    out = tiktok.post_direct(str(video), "caption", lambda s, x: None, poll=0)
     assert out["privacy"] == "PUBLIC_TO_EVERYONE" and out["note"] is None
     assert out["url"] == "https://www.tiktok.com/@hexicidal/video/7123"
 
@@ -158,3 +158,19 @@ def test_unified_expired_token_asks_to_reconnect(home):
     import pytest
     with pytest.raises(RuntimeError, match="Connect"):
         instagram._token()
+
+
+@responses.activate
+def test_tiktok_drafts_go_to_inbox(home, video):
+    _tt_token()
+    api = "https://open.tiktokapis.com/v2"
+    responses.post(f"{api}/post/publish/inbox/video/init/", json={"data": {"publish_id": "d1", "upload_url": "https://up.tiktok/d"}, "error": {"code": "ok"}})
+    responses.put("https://up.tiktok/d", status=201)
+    responses.post(f"{api}/post/publish/status/fetch/", json={"data": {"status": "SEND_TO_USER_INBOX"}, "error": {"code": "ok"}})
+    states = []
+    out = tiktok.post(str(video), "my caption", lambda s, x: states.append(x), poll=0)
+    assert out["draft"] and out["caption"] == "my caption" and "inbox" in out["note"]
+    init = json.loads(responses.calls[0].request.body)
+    assert init == {"source_info": {"source": "FILE_UPLOAD", "video_size": 2048, "chunk_size": 2048, "total_chunk_count": 1}}
+    assert states[-1] == {"publish_id": "d1"}
+    assert "video.upload" in tiktok.auth_url("s") and "video.publish" not in tiktok.auth_url("s")

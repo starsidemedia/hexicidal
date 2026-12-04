@@ -148,7 +148,7 @@ def _recover(name: str, post: dict, res: dict, now: datetime, pubs: dict, save_s
                 return
         if name == "tiktok" and res.get("publish_id"):
             st = pubs["tiktok_status"](res["publish_id"])
-            if st.get("status") == "PUBLISH_COMPLETE":
+            if st.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX"):
                 save_state("posted", {"error": None})
                 log.append(f"{_label(post)}: tiktok confirmed posted")
                 return

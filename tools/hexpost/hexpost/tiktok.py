@@ -1,8 +1,12 @@
-"""TikTok Content Posting API, Direct Post with a file upload from this PC.
+"""TikTok Content Posting API, uploading the file from this PC. Two modes
+(config tiktok.mode):
 
-Until TikTok audits the app, it only allows private (SELF_ONLY) posts. hexpost
-asks TikTok which privacy levels are allowed each time and falls back to
-private when public isn't offered, noting that on the post.
+- "drafts" (default): Upload. The video lands in the creator's TikTok inbox;
+  he taps the notification, adds sounds and the caption, and posts it.
+  TikTok doesn't take a caption for these, so Studio shows it to copy.
+- "direct": Direct Post. Until TikTok audits the app, only private (SELF_ONLY)
+  posts are allowed; hexpost asks which privacy levels are allowed each time
+  and falls back to private, noting that on the post.
 """
 from __future__ import annotations
 
@@ -19,7 +23,8 @@ from . import config, signin
 
 API = "https://open.tiktokapis.com/v2"
 TOKEN = "tiktok_token.json"
-SCOPES = "user.info.basic,video.publish"
+SCOPES = {"drafts": "user.info.basic,video.upload", "direct": "user.info.basic,video.publish"}
+DRAFT_DONE = ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE")
 
 MB = 1024 * 1024
 SINGLE_CHUNK_MAX = 64 * MB
@@ -28,6 +33,10 @@ CHUNK = 10 * MB  # TikTok: chunks 5-64 MB; the last one may be bigger (up to 128
 
 def _cfg() -> dict:
     return config.load()["tiktok"]
+
+
+def mode() -> str:
+    return "direct" if _cfg().get("mode") == "direct" else "drafts"
 
 
 def _check(r: requests.Response) -> dict:
@@ -41,7 +50,7 @@ def _check(r: requests.Response) -> dict:
 def auth_url(state: str) -> str:
     c = _cfg()
     return "https://www.tiktok.com/v2/auth/authorize/?" + urlencode({
-        "client_key": c["client_key"], "scope": SCOPES, "response_type": "code",
+        "client_key": c["client_key"], "scope": SCOPES[mode()], "response_type": "code",
         "redirect_uri": c["redirect_uri"], "state": state,
     })
 
@@ -78,7 +87,15 @@ def sign_in() -> str:
     if not code:
         raise RuntimeError("no sign-in code arrived within 5 minutes")
     finish_sign_in(code)
-    return creator_info().get("creator_username") or "signed in"
+    if mode() == "direct":
+        return creator_info().get("creator_username") or "signed in"
+    return user_info().get("display_name") or "signed in"
+
+
+def user_info() -> dict:
+    r = requests.get(f"{API}/user/info/", params={"fields": "open_id,display_name,avatar_url"},
+                     headers={"Authorization": f"Bearer {_access()}"}, timeout=30)
+    return (_check(r).get("data") or {}).get("user") or {}
 
 
 def _access() -> str:
@@ -130,7 +147,54 @@ def wait(publish_id: str, poll: float = 10, max_wait: float = 900) -> dict:
         waited += poll
 
 
+def _upload(upload_url: str, video: str, size: int, chunk_size: int, count: int) -> None:
+    with open(video, "rb") as f:
+        for i in range(count):
+            start = i * chunk_size
+            end = size - 1 if i == count - 1 else start + chunk_size - 1
+            f.seek(start)
+            part = f.read(end - start + 1)
+            r = requests.put(upload_url, data=part, headers={
+                "Content-Type": "video/mp4", "Content-Length": str(len(part)),
+                "Content-Range": f"bytes {start}-{end}/{size}",
+            }, timeout=600)
+            if r.status_code not in (200, 201, 206):
+                raise RuntimeError(f"TikTok upload failed on part {i + 1} of {count} (HTTP {r.status_code})")
+
+
 def post(video: str, caption: str, on_state: Callable[[str, dict], None], poll: float = 10) -> dict:
+    if mode() == "direct":
+        return post_direct(video, caption, on_state, poll)
+    return post_draft(video, caption, on_state, poll)
+
+
+def post_draft(video: str, caption: str, on_state: Callable[[str, dict], None], poll: float = 10, max_wait: float = 900) -> dict:
+    """Send to the creator's TikTok inbox. Nothing goes public until he posts it."""
+    size = Path(video).stat().st_size
+    chunk_size, count = chunk_plan(size)
+    on_state("publishing", {})
+    data = _check(requests.post(f"{API}/post/publish/inbox/video/init/", headers=_headers(), json={
+        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": chunk_size, "total_chunk_count": count},
+    }, timeout=60))["data"]
+    publish_id = data["publish_id"]
+    on_state("publishing", {"publish_id": publish_id})
+    _upload(data["upload_url"], video, size, chunk_size, count)
+    waited = 0.0
+    while True:
+        s = status(publish_id)
+        if s.get("status") in DRAFT_DONE:
+            break
+        if s.get("status") == "FAILED":
+            raise RuntimeError(f"TikTok rejected the upload ({s.get('fail_reason', 'no reason given')})")
+        if waited >= max_wait:
+            raise RuntimeError("TikTok is still processing after 15 minutes")
+        time.sleep(poll)
+        waited += poll
+    return {"publish_id": publish_id, "url": None, "draft": True, "caption": caption,
+            "note": "in your TikTok inbox: tap the notification in TikTok, paste the caption and post"}
+
+
+def post_direct(video: str, caption: str, on_state: Callable[[str, dict], None], poll: float = 10) -> dict:
     info = creator_info()
     allowed = info.get("privacy_level_options") or []
     want = _cfg()["privacy_level"]
@@ -154,19 +218,7 @@ def post(video: str, caption: str, on_state: Callable[[str, dict], None], poll: 
     publish_id, upload_url = data["publish_id"], data["upload_url"]
     on_state("publishing", {"publish_id": publish_id})
 
-    with open(video, "rb") as f:
-        for i in range(count):
-            start = i * chunk_size
-            end = size - 1 if i == count - 1 else start + chunk_size - 1
-            f.seek(start)
-            part = f.read(end - start + 1)
-            r = requests.put(upload_url, data=part, headers={
-                "Content-Type": "video/mp4", "Content-Length": str(len(part)),
-                "Content-Range": f"bytes {start}-{end}/{size}",
-            }, timeout=600)
-            if r.status_code not in (200, 201, 206):
-                raise RuntimeError(f"TikTok upload failed on part {i + 1} of {count} (HTTP {r.status_code})")
-
+    _upload(upload_url, video, size, chunk_size, count)
     final = wait(publish_id, poll=poll)
     ids = final.get("publicaly_available_post_id") or final.get("publicly_available_post_id") or []
     return {

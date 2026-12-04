@@ -36,6 +36,11 @@ DEFAULTS: dict[str, Any] = {
         "facebook_graph_version": "v26.0",  # graph.facebook.com (Unified Login)
     },
     "tiktok": {
+        # "drafts": send the video to the TikTok inbox (Upload, scope video.upload);
+        #   you add sounds/caption and post it in the TikTok app. No posting-screen
+        #   requirements from TikTok.
+        # "direct": post it directly (Direct Post, scope video.publish).
+        "mode": "drafts",
         "client_key": "",
         "client_secret": "",
         "redirect_uri": "https://www.hexicidal.com/oauth/callback",
