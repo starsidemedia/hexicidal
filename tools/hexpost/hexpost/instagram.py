@@ -56,7 +56,7 @@ def auth_url(state: str) -> str:
     if unified():
         return "https://www.facebook.com/dialog/oauth?" + urlencode({
             "client_id": c["app_id"], "config_id": c["config_id"], "redirect_uri": c["redirect_uri"],
-            "response_type": "code", "state": state,
+            "response_type": "code", "override_default_response_type": "true", "state": state,
         })
     return "https://www.instagram.com/oauth/authorize?" + urlencode({
         "client_id": c["app_id"], "redirect_uri": c["redirect_uri"],
