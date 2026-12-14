@@ -40,7 +40,9 @@ export function ValueChart({ inv }: { inv: Investment }) {
       <ChartSvg inv={inv} W={640} H={260} R={150} className="hidden h-auto w-full sm:block" />
       <ChartSvg inv={inv} W={360} H={250} R={92} className="h-auto w-full sm:hidden" />
       <figcaption className="mt-2 font-body text-sm font-medium text-ink/60">
-        Total value of the cards from this drop, re-priced daily, against what it cost at release.
+        {inv.releasePrice !== null
+          ? "Total value of the cards from this drop, re-priced daily, against what it cost at release."
+          : "Total value of the cards from this drop, re-priced daily. Release price not recorded yet, so the dashed line marks the first price."}
         {inv.points.length < 3 && ` Daily tracking started ${shortDate(inv.firstTracked)}, so the line grows from here.`}
       </figcaption>
     </figure>
@@ -62,6 +64,7 @@ function ChartSvg({ inv, W, H, R, className }: { inv: Investment; W: number; H: 
   }
   const vals = inv.points.map((p) => p.value);
   const base = inv.releasePrice ?? vals[0];
+  const baseLabel = inv.releasePrice !== null ? "Release" : "First priced";
   const lo = Math.min(base, ...vals);
   const hi = Math.max(base, ...vals);
   const pad = Math.max((hi - lo) * 0.25, hi * 0.08, 1);
@@ -94,7 +97,7 @@ function ChartSvg({ inv, W, H, R, className }: { inv: Investment; W: number; H: 
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img"
-      aria-label={`Value ${money(last.value)} on ${shortDate(last.date)} vs. release price ${money(base)}`}>
+      aria-label={`Value ${money(last.value)} on ${shortDate(last.date)} vs. ${baseLabel.toLowerCase()} ${money(base)}`}>
       {inv.points.length > 1 && (
         <path d={`${line} L${lx.toFixed(1)},${by.toFixed(1)} L${fx.toFixed(1)},${by.toFixed(1)} Z`}
           fill={up ? "#b6ff3b" : "#ff2e88"} opacity={0.35} />
@@ -103,9 +106,9 @@ function ChartSvg({ inv, W, H, R, className }: { inv: Investment; W: number; H: 
         <line x1={fx} x2={fx} y1={by} y2={ly} stroke={up ? "#b6ff3b" : "#ff2e88"} strokeWidth={10} opacity={0.6} />
       )}
       <line x1={L} x2={W - R} y1={by} y2={by} stroke="#0d0b14" strokeWidth={2} strokeDasharray="7 6" opacity={0.55} />
-      <text x={W - R + 10} y={by - 4} fontSize={14} fontWeight={600} fill="#0d0b14" opacity={0.6}>Release</text>
+      <text x={W - R + 10} y={by - 4} fontSize={14} fontWeight={600} fill="#0d0b14" opacity={0.6}>{baseLabel}</text>
       <text x={W - R + 10} y={by + 14} fontSize={16} fontWeight={800} fill="#0d0b14" opacity={0.75}>{money(base)}</text>
-      {rel !== null && <circle cx={X(rel)} cy={by} r={6} fill="#fff8e7" stroke="#0d0b14" strokeWidth={3} />}
+      {rel !== null && inv.releasePrice !== null && <circle cx={X(rel)} cy={by} r={6} fill="#fff8e7" stroke="#0d0b14" strokeWidth={3} />}
       {inv.points.length > 1 && <path d={line} fill="none" stroke={stroke} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />}
       {inv.points.length <= 20 && inv.points.map((p) => (
         <circle key={p.date} cx={X(t(p.date))} cy={Y(p.value)} r={4.5} fill={stroke} />
