@@ -92,12 +92,6 @@ export const aboutBullets = [
 ];
 
 // ---------------------------------------------------------------------------
-//  AFFILIATE LINKS  — every card on the Pull Tracker gets a "Buy" link.
-//  Leave "" and they're plain TCGplayer links (no commission, no disclosure).
-//  Once approved for TCGplayer's affiliate program (via Impact), paste your
-//  TCGplayer tracking link here, e.g. "https://tcgplayer.pxf.io/c/1234567/1830156/21018".
-//  The affiliate disclosure turns on automatically when this is set.
+//  AFFILIATE LINKS  — not stored here. The TCGplayer (Impact) tracking link is
+//  the Vercel environment variable TCGPLAYER_AFFILIATE_BASE; see lib/buy.ts.
 // ---------------------------------------------------------------------------
-export const affiliates = {
-  tcgplayer: "",
-};

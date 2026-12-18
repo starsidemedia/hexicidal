@@ -28,10 +28,12 @@ export type PullCard = {
   image: string;
   scryfall: string; // the card's page on its price source (Scryfall or TCGplayer)
   hit: boolean;
+  tcgplayer?: string; // TCGplayer product page (Studio adds it; older openings use data/tcgplayer-ids.json)
 };
 
 export type Opening = {
   slug: string;
+  videoId?: string; // our ID for the video: hexicidal.com/v/<id> and Impact subId2 (missing = slug minus dashes)
   title: string;
   series: string;
   game?: Game; // missing = Magic (openings published before other games)
@@ -89,6 +91,17 @@ function tidy(o: Opening): Opening {
 
 export function getOpening(slug: string): Opening | undefined {
   return getOpenings().find((o) => o.slug === slug);
+}
+
+/** Letters and digits only, so it works as an Impact sub ID. Same rule as Studio's affiliate.py. */
+export const videoIdOf = (o: Pick<Opening, "slug" | "videoId">): string =>
+  o.videoId || o.slug.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 64);
+
+/** The opening for hexicidal.com/v/<id>: its video ID, or (old links) its slug. */
+export function getOpeningByVideoId(id: string): Opening | undefined {
+  const want = id.toLowerCase();
+  const all = getOpenings();
+  return all.find((o) => videoIdOf(o) === want) ?? all.find((o) => o.slug === want);
 }
 
 // ---------------------------------------------------------------------------

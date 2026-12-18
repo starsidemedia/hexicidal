@@ -7,7 +7,7 @@ import { YouTubeIcon, TikTokIcon, InstagramIcon } from "@/components/icons";
 import { CardTile, KindPill, PricesNote, ProfitBadge, StatTile, SupportBox } from "@/components/pull-ui";
 import { InvestmentBadge, ValueChart } from "@/components/investment";
 import { pct } from "@/lib/value";
-import { gameOf, getOpening, getOpenings, money, prettyDate, signed } from "@/lib/openings";
+import { gameOf, getOpening, getOpenings, money, prettyDate, signed, videoIdOf } from "@/lib/openings";
 
 type Props = { params: { slug: string } };
 
@@ -148,7 +148,7 @@ export default function OpeningPage({ params }: Props) {
           </p>
           <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
             {cards.map(({ card, move }, i) => (
-              <CardTile key={`${card.name}-${i}`} card={card} game={gameOf(o)} index={i} move={move} />
+              <CardTile key={`${card.name}-${i}`} card={card} game={gameOf(o)} index={i} move={move} videoId={videoIdOf(o)} />
             ))}
           </div>
           <div className="mt-12">
