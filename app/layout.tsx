@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo_Black, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/site-config";
+import FromTag from "@/components/from-tag";
 import "./globals.css";
 
 const display = Archivo_Black({
@@ -49,7 +50,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {...{ value: "5efc1861-dc23-42b8-9310-936e41560433" }}
         />
       </head>
-      <body className="font-body">{children}</body>
+      <body className="font-body">
+        {children}
+        <FromTag />
+      </body>
     </html>
   );
 }

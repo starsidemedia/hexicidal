@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GAMES, gameOf, money, signed, type Game, type Opening, type PullCard } from "@/lib/openings";
+import { GAMES, gameOf, money, signed, videoIdOf, type Game, type Opening, type PullCard } from "@/lib/openings";
 import { buyCardUrl, buyProductUrl, buyRel, hasAffiliate } from "@/lib/buy";
 import { links } from "@/lib/site-config";
 import { MoveLine } from "@/components/investment";
@@ -65,14 +65,17 @@ export function CardTile({
   game,
   index = 0,
   move,
+  videoId,
 }: {
   card: PullCard;
   opening?: Opening;
   game?: Game;
   index?: number;
   move?: CardMove; // Secret Lairs: the card's price move since it was first priced
+  videoId?: string; // which video the buy link is credited to (Impact subId2)
 }) {
   const g = game ?? (opening ? gameOf(opening) : "mtg");
+  const vid = videoId ?? (opening ? videoIdOf(opening) : "site");
   const tilt = index % 3 === 0 ? "rotate-1" : index % 3 === 1 ? "-rotate-1" : "rotate-0";
   return (
     <figure className={`card relative overflow-hidden p-2 ${tilt} ${card.hit ? "bg-pop-yellow" : "bg-white"}`}>
@@ -104,9 +107,10 @@ export function CardTile({
         <div className="mt-1 flex items-center justify-between gap-2">
           <span className="font-display text-lg font-black">{card.price !== null ? money(card.price) : "—"}</span>
           <a
-            href={buyCardUrl(card.name, g)}
+            href={buyCardUrl(card, g, vid)}
             target="_blank"
             rel={buyRel}
+            data-aff=""
             className="shrink-0 rounded-md border-2 border-ink bg-pop-lime px-2 py-0.5 font-display text-[10px] font-black uppercase hover:bg-pop-yellow"
           >
             Buy
@@ -147,7 +151,7 @@ export function SupportBox({ o }: { o: Opening }) {
         <p className="font-display text-xs font-black uppercase tracking-wider text-ink/60">Feeling lucky?</p>
         <p className="mt-1 font-display text-2xl font-black uppercase leading-tight">Crack your own {product}</p>
         <p className="mt-2 font-body text-sm font-medium">See current listings and prices on TCGplayer.</p>
-        <a href={buyProductUrl(product, game)} target="_blank" rel={buyRel} className="btn mt-4 bg-white">
+        <a href={buyProductUrl(product, game, videoIdOf(o))} target="_blank" rel={buyRel} data-aff="" className="btn mt-4 bg-white">
           Shop {product} →
         </a>
       </div>
