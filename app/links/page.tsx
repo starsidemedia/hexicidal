@@ -71,7 +71,7 @@ export default function LinksPage() {
                       src={top.image}
                       alt=""
                       loading={i < 5 ? "eager" : "lazy"}
-                      className="aspect-[488/680] w-12 shrink-0 rounded-md border-2 border-ink object-cover"
+                      className="aspect-[488/680] w-12 shrink-0 self-center rounded-md border-2 border-ink bg-cream object-contain"
                     />
                   ) : (
                     <div className="aspect-[488/680] w-12 shrink-0 rounded-md border-2 border-ink bg-cream" />

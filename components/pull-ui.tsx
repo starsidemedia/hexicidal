@@ -91,7 +91,7 @@ export function CardTile({
             src={card.image}
             alt={card.name}
             loading="lazy"
-            className="aspect-[488/680] w-full rounded-lg border-2 border-ink object-cover"
+            className="aspect-[488/680] w-full rounded-lg border-2 border-ink bg-cream object-contain"
           />
         ) : (
           <div className="flex aspect-[488/680] w-full items-center justify-center rounded-lg border-2 border-ink bg-cream p-3 text-center font-display text-sm font-black uppercase">

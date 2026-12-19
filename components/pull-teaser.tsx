@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getOpenings, money, signed, totals } from "@/lib/openings";
+import { getOpenings, money, signedWhole, totals } from "@/lib/openings";
 
 // Homepage strip: only renders once there's at least one opening on the tracker.
 export default function PullTeaser() {
@@ -24,14 +24,14 @@ export default function PullTeaser() {
             See the receipts →
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="card rotate-1 bg-white p-4">
+        <div className="grid min-w-0 grid-cols-2 gap-4">
+          <div className="card min-w-0 rotate-1 bg-white p-4">
             <p className="font-display text-xs font-black uppercase text-ink/60">Openings</p>
-            <p className="font-display text-3xl font-black">{t.count}</p>
+            <p className="font-display text-2xl font-black sm:text-3xl">{t.count}</p>
           </div>
-          <div className={`card -rotate-1 p-4 ${t.net >= 0 ? "bg-pop-lime" : "bg-pop-pink"}`}>
+          <div className={`card min-w-0 -rotate-1 p-4 ${t.net >= 0 ? "bg-pop-lime" : "bg-pop-pink"}`}>
             <p className="font-display text-xs font-black uppercase text-ink/60">Net</p>
-            <p className="font-display text-3xl font-black">{signed(t.net)}</p>
+            <p className="whitespace-nowrap font-display text-2xl font-black tabular-nums sm:text-3xl">{signedWhole(t.net)}</p>
           </div>
         </div>
       </div>

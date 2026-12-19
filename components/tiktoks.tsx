@@ -1,3 +1,4 @@
+import VideoCards from "./video-cards";
 import { links, handles } from "@/lib/site-config";
 import { latestTikToks } from "@/lib/openings";
 import { TikTokIcon } from "./icons";
@@ -37,6 +38,7 @@ export default function TikToks() {
                   allowFullScreen
                 />
               </div>
+              {v.opening && <VideoCards o={v.opening} />}
             </article>
           ))}
         </div>
