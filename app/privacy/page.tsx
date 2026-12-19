@@ -11,20 +11,33 @@ export default function Privacy() {
     <LegalPage title="Privacy Policy">
       <p>
         This covers hexicidal.com and Hexicidal Studio, the tool Hexicidal uses to edit and post its own videos.
-        Short version: the site has no accounts, no ads and no trackers, and Studio only ever touches Hexicidal&apos;s
-        own social accounts.
+        Short version: the site has no accounts, no ads and no cookies. It counts visits anonymously, and Studio only
+        ever touches Hexicidal&apos;s own social accounts.
       </p>
 
       <h2>The website</h2>
       <ul>
         <li>There are no sign-ups, comments, forms or cookies set by this site.</li>
         <li>
+          Visits are counted with Vercel Web Analytics and Speed Insights, which don&apos;t use cookies or identify you.
+          They record things like the page, the site you came from, your country, device type and how fast the page
+          loaded, and only show totals. See{" "}
+          <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel&apos;s analytics privacy notes</a>.
+        </li>
+        <li>
+          If you arrive from a link like hexicidal.com/links?from=tiktok, the site remembers &ldquo;tiktok&rdquo; in your
+          browser for that visit only (session storage, not a cookie) so TCGplayer links can say which platform sent
+          you.
+        </li>
+        <li>
           The site is hosted on Vercel, which keeps standard server logs (such as IP address and pages requested) to run
           and protect the service.
         </li>
         <li>
           Links to TCGplayer, Ko-fi, Patreon and social networks take you to those sites, and their own privacy policies
-          apply there. Some TCGplayer links are affiliate links, so TCGplayer may know you arrived from here.
+          apply there. TCGplayer links are affiliate links through impact.com: they tell TCGplayer which platform, video and card the
+          click came from (never who you are), and TCGplayer and impact.com may set their own cookies once you&apos;re on
+          their site. Hexicidal earns a commission on purchases made through them.
         </li>
       </ul>
 

@@ -2,7 +2,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { links, site } from "@/lib/site-config";
 
-export const UPDATED = "December 2, 2026";
+export const UPDATED = "December 18, 2026";
 
 export function Contact() {
   const email = site.email && !site.email.startsWith("TODO") ? site.email : null;

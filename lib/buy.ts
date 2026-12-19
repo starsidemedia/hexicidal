@@ -5,7 +5,7 @@
 // e.g. https://tcgplayer.pxf.io/c/1234567/123456/12345). Without it, buy links
 // are plain TCGplayer links and the affiliate disclosure stays hidden.
 //
-// Deep link: <base>?u=<product page>&subId1=<platform>&subId2=<video id>
+// Deep link: <base>?u=<product page>&subId1=<platform>&subId2=<video id>&subId3=<card>
 // Same format as Studio's affiliate.py, so Impact reports line up.
 import fs from "node:fs";
 import path from "node:path";
@@ -48,12 +48,13 @@ export const DISCLOSURE = "Paid links: I earn a commission from TCGplayer on pur
 export const subId = (s: string) => s.replace(/[^A-Za-z0-9]/g, "").slice(0, 64);
 
 /** Affiliate deep link to a TCGplayer page (the plain page when no base link is set). */
-export function affiliateUrl(target: string, platform: Platform, videoId: string): string {
+export function affiliateUrl(target: string, platform: Platform, videoId: string, item = ""): string {
   if (!BASE) return target;
   const u = new URL(BASE);
   u.searchParams.set("u", target);
   u.searchParams.set("subId1", platform);
   u.searchParams.set("subId2", subId(videoId) || "none");
+  if (subId(item)) u.searchParams.set("subId3", subId(item)); // which card (or "sealed") got the click
   return u.toString().replace(/\+/g, "%20");
 }
 
@@ -80,7 +81,7 @@ export function cardProductUrl(card: PullCard, game: Game): string {
 }
 
 export function buyCardUrl(card: PullCard, game: Game, videoId: string, platform: Platform = "site"): string {
-  return affiliateUrl(cardProductUrl(card, game), platform, videoId);
+  return affiliateUrl(cardProductUrl(card, game), platform, videoId, card.name.toLowerCase());
 }
 
 export function buyProductUrl(query: string, game: Game, videoId = "shop"): string {
@@ -88,5 +89,6 @@ export function buyProductUrl(query: string, game: Game, videoId = "shop"): stri
     `https://www.tcgplayer.com/search/${LINE[game]}/product?q=${encodeURIComponent(query)}&productTypeName=Sealed+Products`,
     "site",
     videoId,
+    "sealed",
   );
 }

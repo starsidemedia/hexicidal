@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Archivo_Black, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/site-config";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import FromTag from "@/components/from-tag";
 import "./globals.css";
 
@@ -37,6 +39,10 @@ export const metadata: Metadata = {
     title: `${site.name} | Pack Openings, Every Card Priced`,
     description: site.description,
   },
+  // Google Search Console ownership check (the token isn't secret; set it in Vercel)
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -53,6 +59,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-body">
         {children}
         <FromTag />
+        {/* Cookieless, anonymous page-view counts and page speed (Vercel dashboard → Analytics / Speed Insights) */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
