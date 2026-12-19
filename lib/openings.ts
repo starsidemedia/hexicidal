@@ -175,18 +175,18 @@ export function biggestHits(list: Opening[], n: number) {
 // ---------------------------------------------------------------------------
 //  Latest videos: newest posted openings first, then the hand-picked IDs
 // ---------------------------------------------------------------------------
-export function latestYouTube(n: number): { id: string; title: string }[] {
+export function latestYouTube(n: number): { id: string; title: string; opening?: Opening }[] {
   const fromPulls = getOpenings()
     .filter((o) => o.youtubeId)
-    .map((o) => ({ id: o.youtubeId as string, title: o.title }));
-  return dedupe([...fromPulls, ...featuredVideos], (v) => v.id).slice(0, n);
+    .map((o) => ({ id: o.youtubeId as string, title: o.title, opening: o }));
+  return dedupe<{ id: string; title: string; opening?: Opening }>([...fromPulls, ...featuredVideos], (v) => v.id).slice(0, n);
 }
 
-export function latestTikToks(n: number): { id: string }[] {
+export function latestTikToks(n: number): { id: string; opening?: Opening }[] {
   const fromPulls = getOpenings()
     .filter((o) => o.tiktokId)
-    .map((o) => ({ id: o.tiktokId as string }));
-  return dedupe([...fromPulls, ...featuredTikToks], (v) => v.id).slice(0, n);
+    .map((o) => ({ id: o.tiktokId as string, opening: o }));
+  return dedupe<{ id: string; opening?: Opening }>([...fromPulls, ...featuredTikToks], (v) => v.id).slice(0, n);
 }
 
 function dedupe<T>(items: T[], key: (t: T) => string): T[] {
@@ -201,6 +201,10 @@ export const money = (v: number) =>
   "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export const signed = (v: number) => (v >= 0 ? "+" : "−") + money(Math.abs(v));
+
+/** Whole dollars, for big headline numbers where cents would overflow the box. */
+export const signedWhole = (v: number) =>
+  (v >= 0 ? "+" : "−") + "$" + Math.round(Math.abs(v)).toLocaleString("en-US");
 
 export const prettyDate = (iso: string) =>
   new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });

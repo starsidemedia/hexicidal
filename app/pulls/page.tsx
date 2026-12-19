@@ -6,7 +6,8 @@ import Marquee from "@/components/marquee";
 import { CardTile, KindPill, PricesNote, ProfitBadge, StatTile } from "@/components/pull-ui";
 import { InvestmentBadge } from "@/components/investment";
 import { pct } from "@/lib/value";
-import { biggestHits, gameOf, getOpenings, money, prettyDate, seriesStats, signed, totals } from "@/lib/openings";
+import { biggestHits, gameOf, getOpenings, money, prettyDate, seriesStats, signed, totals, videoIdOf } from "@/lib/openings";
+import { buyCardUrl, buyProductUrl, buyRel } from "@/lib/buy";
 
 export const metadata: Metadata = {
   title: "Pull Tracker",
@@ -170,31 +171,47 @@ export default function PullsPage() {
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {openings.map((o, i) => {
                 const top = [...o.cards].filter((c) => c.price !== null).sort((a, b) => (b.price ?? 0) - (a.price ?? 0))[0];
+                const product = o.kind === "secret-lair" ? o.title : o.series;
+                const vid = videoIdOf(o);
                 return (
-                  <Link
+                  <article
                     key={o.slug}
-                    href={`/pulls/${o.slug}`}
-                    className={`card group flex gap-4 p-4 transition-transform hover:-translate-y-1 hover:shadow-pop-lg ${
+                    className={`card group relative flex gap-4 p-4 transition-transform hover:-translate-y-1 hover:shadow-pop-lg ${
                       i % 2 ? "-rotate-1" : "rotate-1"
                     }`}
                   >
                     {top?.image && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={top.image}
-                        alt=""
-                        loading="lazy"
-                        className="aspect-[488/680] w-20 shrink-0 rounded-md border-2 border-ink object-cover"
-                      />
+                      <a
+                        href={buyCardUrl(top, gameOf(o), vid)}
+                        target="_blank"
+                        rel={buyRel}
+                        data-aff=""
+                        title={`${top.name} on TCGplayer`}
+                        className="relative z-10 w-20 shrink-0 self-start sm:w-24"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={top.image}
+                          alt={top.name}
+                          loading="lazy"
+                          className="block aspect-[488/680] w-full rounded-md border-2 border-ink bg-cream object-contain"
+                        />
+                        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-ink bg-pop-lime px-1.5 font-display text-[10px] font-black uppercase">
+                          Buy ↗
+                        </span>
+                      </a>
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <KindPill o={o} />
                         <span className="font-body text-xs font-bold text-ink/50">{prettyDate(o.date)}</span>
                       </div>
-                      <p className="mt-2 font-display text-lg font-black uppercase leading-tight group-hover:text-pop-pink">
+                      <Link
+                        href={`/pulls/${o.slug}`}
+                        className="mt-2 block font-display text-lg font-black uppercase leading-tight after:absolute after:inset-0 after:content-[''] group-hover:text-pop-pink"
+                      >
                         {o.title}
-                      </p>
+                      </Link>
                       <p className="mt-1 font-body text-sm font-medium">
                         {o.investment ? (
                           <>
@@ -211,8 +228,25 @@ export default function PullsPage() {
                       <div className="mt-2">
                         {o.investment ? <InvestmentBadge inv={o.investment} /> : <ProfitBadge profit={o.profit} />}
                       </div>
+                      <div className="relative z-10 mt-3 flex flex-wrap gap-2">
+                        <a
+                          href={buyProductUrl(product, gameOf(o), vid)}
+                          target="_blank"
+                          rel={buyRel}
+                          data-aff=""
+                          className="rounded-lg border-2 border-ink bg-pop-cyan px-2 py-1 font-display text-[11px] font-black uppercase hover:bg-pop-yellow"
+                        >
+                          {o.kind === "secret-lair" ? "Buy this drop" : "Buy packs"} ↗
+                        </a>
+                        <Link
+                          href={`/v/${vid}`}
+                          className="rounded-lg border-2 border-ink bg-white px-2 py-1 font-display text-[11px] font-black uppercase hover:bg-pop-yellow"
+                        >
+                          Shop the cards
+                        </Link>
+                      </div>
                     </div>
-                  </Link>
+                  </article>
                 );
               })}
             </div>

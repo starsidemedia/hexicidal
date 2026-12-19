@@ -1,3 +1,4 @@
+import VideoCards from "./video-cards";
 import { links } from "@/lib/site-config";
 import { latestYouTube } from "@/lib/openings";
 import { YouTubeIcon } from "./icons";
@@ -29,6 +30,7 @@ export default function Videos() {
                   allowFullScreen
                 />
               </div>
+              {v.opening && <VideoCards o={v.opening} />}
             </article>
           ))}
         </div>

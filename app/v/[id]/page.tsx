@@ -97,7 +97,7 @@ export default function VideoShopPage({ params }: Props) {
                     src={card.image}
                     alt=""
                     loading={i < 6 ? "eager" : "lazy"}
-                    className="aspect-[488/680] w-16 shrink-0 rounded-md border-2 border-ink object-cover sm:w-20"
+                    className="aspect-[488/680] w-16 shrink-0 self-center rounded-md border-2 border-ink bg-cream object-contain sm:w-20"
                   />
                 ) : (
                   <div className="aspect-[488/680] w-16 shrink-0 rounded-md border-2 border-ink bg-cream sm:w-20" />
